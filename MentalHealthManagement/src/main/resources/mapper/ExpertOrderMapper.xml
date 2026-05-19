@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mental.mapper.ExpertOrderMapper">
+
+    <resultMap id="ExpertOrderResult" type="com.mental.entity.ExpertOrder">
+        <id property="id" column="id"/>
+        <result property="userId" column="user_id"/>
+        <result property="expertId" column="expert_id"/>
+        <result property="orderTime" column="order_time"/>
+        <result property="orderReason" column="order_reason"/>
+        <result property="orderStatus" column="order_status"/>
+        <result property="createTime" column="create_time"/>
+        <result property="expertName" column="expert_name"/>
+        <result property="expertTitle" column="expert_title"/>
+    </resultMap>
+
+    <select id="selectByUserId" resultMap="ExpertOrderResult">
+        SELECT eo.id, eo.user_id, eo.expert_id, eo.order_time, eo.order_reason,
+               eo.order_status, eo.create_time, me.expert_name, me.expert_title
+        FROM expert_order eo
+        LEFT JOIN mental_expert me ON eo.expert_id = me.id
+        WHERE eo.user_id = #{userId}
+        ORDER BY eo.create_time DESC
+    </select>
+
+    <select id="selectAll" resultMap="ExpertOrderResult">
+        SELECT eo.id, eo.user_id, eo.expert_id, eo.order_time, eo.order_reason,
+               eo.order_status, eo.create_time, me.expert_name, me.expert_title
+        FROM expert_order eo
+        LEFT JOIN mental_expert me ON eo.expert_id = me.id
+        ORDER BY eo.create_time DESC
+    </select>
+
+</mapper>
